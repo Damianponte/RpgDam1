@@ -22,11 +22,24 @@ public class Enemigo {
         // TODO semana 3:
         // restar vida al enemigo
         // la vida no debe quedar por debajo de 0
+        vida=vida-cantidad;
+        if(vida<0){
+            vida=0;
+        }
+
     }
 
     public boolean estaVivo() {
         // TODO semana 3:
         // devolver true si el enemigo sigue vivo, false si no
-        return false;
+
+          if(vida>0){
+            return true;
+             }else{
+              return false;
+          }
+
+
+
     }
 }

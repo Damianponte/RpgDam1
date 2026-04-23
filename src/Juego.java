@@ -116,6 +116,8 @@ public class Juego {
 
         // TODO semana 3:
         // llamar a un combate sencillo contra el enemigo
+
+
     }
 
     private void mostrarEnemigosEncontrados() {
