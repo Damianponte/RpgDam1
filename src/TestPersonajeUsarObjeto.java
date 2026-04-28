@@ -1,30 +1,35 @@
 public class TestPersonajeUsarObjeto {
 
     public static void main(String[] args) {
-        System.out.println("=== TEST USAR OBJETO ===");
+        try{
+            System.out.println("=== TEST USAR OBJETO ===");
 
-        Personaje p = new Personaje("Ichigo", 100, 18, 12);
+            Personaje p = new Personaje("Ichigo", 100, 18, 12);
 
-        p.anhadirObjeto("Pocion", 2);
+            p.anhadirObjeto("Pocion", 2);
 
-        System.out.println("Inventario inicial:");
-        p.mostrarInventario();
+            System.out.println("Inventario inicial:");
+            p.mostrarInventario();
 
-        p.usarObjeto("Pocion");
+            p.usarObjeto("Pocion");
 
-        System.out.println("Inventario tras usar una poción:");
-        p.mostrarInventario();
+            System.out.println("Inventario tras usar una poción:");
+            p.mostrarInventario();
 
-        boolean test1 = p.tieneObjeto("Pocion");
+            boolean test1 = p.tieneObjeto("Pocion");
 
-        p.usarObjeto("Pocion");
+            p.usarObjeto("Pocion");
 
-        boolean test2 = !p.tieneObjeto("Pocion");
+            boolean test2 = !p.tieneObjeto("Pocion");
 
-        if (test1 && test2) {
-            System.out.println("Test de usar objeto: OK");
-        } else {
-            System.out.println("Test de usar objeto: FAIL");
+            if (test1 && test2) {
+                System.out.println("Test de usar objeto: OK");
+            } else {
+                System.out.println("Test de usar objeto: FAIL");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
+
     }
 }

@@ -1,6 +1,6 @@
 public class TestPersonajeInventario {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ObjetoNoDisponibleException {
         System.out.println("=== TEST INVENTARIO ===");
 
         Personaje p = new Personaje("Luffy", 120, 25, 8);

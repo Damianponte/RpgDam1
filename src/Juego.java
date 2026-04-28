@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -32,6 +33,8 @@ public class Juego {
     private ArrayList<Enemigo> enemigos;
 
     private Scanner sc;
+    String entradaFichero;
+    String CargarFichero;
 
     public Juego() {
         this.jugador = new Personaje("Jugador", 100, 20, 10);
@@ -52,7 +55,11 @@ public class Juego {
                     jugador.mostrarEstado();
                     break;
                 case 2:
-                    buscarEnemigo();
+                    try {
+                        buscarEnemigo();
+                    } catch (NumeroNegativoException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case 3:
                     // TODO: ya os va a saltar error, recordad hacer try-catch
@@ -68,10 +75,18 @@ public class Juego {
                     mostrarEnemigosEncontrados();
                     break;
                 case 7:
-                    guardarPersonaje();
+                    try {
+                        guardarPersonaje();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case 8:
-                    cargarPersonaje();
+                    try {
+                        cargarPersonaje();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case 0:
                     System.out.println("Saliendo...");
@@ -98,7 +113,7 @@ public class Juego {
         System.out.print("Elige opción: ");
     }
 
-    private void buscarEnemigo() {
+    private void buscarEnemigo() throws NumeroNegativoException {
 
         // Para crear un enemigo aleatorio, vamos a usar 2 arrays de nombre y alias (constantes) para generar nombres aleatorios
         // Además, vamos a usar límites superiores e inferiores para el ataque y la vida, para que también sean aleatorios..
@@ -107,49 +122,99 @@ public class Juego {
         String nombre = nombreEnemigos[aleatorio.nextInt(nombreEnemigos.length)] + " " +
                 aliasEnemigos[aleatorio.nextInt(aliasEnemigos.length)];
         Enemigo enemigo = new Enemigo(nombre,
-                aleatorio.nextInt(ENEMIGO_VIDA_MINIMA, ENEMIGO_VIDA_MAXIMA+1),
-                aleatorio.nextInt(ENEMIGO_ATAQUE_MINIMO, ENEMIGO_ATAQUE_MAXIMO+1)
-                );
+                aleatorio.nextInt(ENEMIGO_VIDA_MINIMA, ENEMIGO_VIDA_MAXIMA + 1),
+                aleatorio.nextInt(ENEMIGO_ATAQUE_MINIMO, ENEMIGO_ATAQUE_MAXIMO + 1)
+        );
         enemigos.add(enemigo);
         System.out.println("Has encontrado a un enemigo:");
         enemigo.mostrarInfo();
 
         // TODO semana 3:
         // llamar a un combate sencillo contra el enemigo
-
-
+        // turno del jugador
+        combatir(enemigo);
     }
 
     private void mostrarEnemigosEncontrados() {
 
         System.out.println("Hasta ahora has encontrado " + enemigos.size());
         System.out.println("Te has encontrado con: ");
-        for (int i = 0; i<enemigos.size(); i++) {
-            System.out.println((i+1) + " - " + enemigos.get(i).getNombre()) ;
+        for (int i = 0; i < enemigos.size(); i++) {
+            System.out.println((i + 1) + " - " + enemigos.get(i).getNombre());
+
+
         }
     }
 
-    private void guardarPersonaje() {
+    private void guardarPersonaje()throws IOException {
         // TODO semana 3:
         // pedir nombre de fichero o usar uno fijo
         // llamar a la clase encargada de guardar
         // controlar posibles errores
+
+
+        System.out.println("En que fichero quieres guardar?");
+         entradaFichero=sc.nextLine();
+         GestorFicheros.guardarPersonaje(jugador,entradaFichero);
+
+
     }
 
-    private void cargarPersonaje() {
+    private void cargarPersonaje() throws IOException{
         // TODO semana 3:
         // pedir nombre de fichero o usar uno fijo
         // cargar personaje desde fichero
         // sustituir this.jugador por el cargado
         // controlar posibles errores
+
+        System.out.println("que fichero quieres cargar?");
+        CargarFichero=sc.nextLine();
+        GestorFicheros.cargarPersonaje(entradaFichero);
+
+
+
     }
 
-    private boolean combatir(Enemigo enemigo) {
+    private boolean combatir(Enemigo enemigo) throws NumeroNegativoException {
         // TODO semana 3:
         // combate simple:
         // jugador y enemigo se atacan alternativamente hasta que uno muere.
         // Devuelve "true" si el jugador gana, "false" si el jugador muere.
         // El jugador gana una XP equivalente a los puntos de vida del enemigo.
+
+            boolean turnoJugador=true;
+        while (jugador.getVida() > 0 && enemigo.estaVivo()) {
+
+
+            if(turnoJugador){
+                System.out.println("Es el turno de " + jugador);
+                System.out.println((jugador + "ataca" + " con: " + jugador.getAtaque()));
+
+                enemigo.recibirDanio(jugador.getAtaque());
+                System.out.println("al enemigo le queda: " + enemigo.getVida());
+
+
+
+            }else{
+                System.out.println("Es el turno de " + enemigo);
+                System.out.println((enemigo + "ataca" + " con: " + enemigo.getAtaque()));
+
+                jugador.recibirDanio(enemigo.getAtaque());
+                System.out.println("al enemigo le queda: " + enemigo.getVida());
+            }
+
+            turnoJugador = !turnoJugador;
+
+        }
+        if (enemigo.estaVivo()) {
+            System.out.println("¡Has perdido!");
+
+        } else {
+            System.out.println("¡Has ganado!");
+            jugador.ganarExperiencia(enemigo.getVida());
+
+        }
+
         return true;
     }
 }

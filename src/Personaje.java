@@ -22,6 +22,42 @@ public class Personaje {
         this(nombre, vidaMax, vidaMax, ataque, defensa, 1, 0, new HashSet<String>(), new HashMap<String, Integer>());
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getVida() {
+        return vida;
+    }
+
+    public int getVidaMax() {
+        return vidaMax;
+    }
+
+    public HashMap<String, Integer> getInventario() {
+        return inventario;
+    }
+
+    public int getAtaque() {
+        return ataque;
+    }
+
+    public int getDefensa() {
+        return defensa;
+    }
+
+    public int getNivel() {
+        return nivel;
+    }
+
+    public int getExperiencia() {
+        return experiencia;
+    }
+
+    public HashSet<String> getHabilidades() {
+        return habilidades;
+    }
+
     // Constructor para hacer un personaje a partir de los datos que tenemos guardados del mismo.
     public Personaje(String nombre, int vida, int vidaMax, int ataque, int defensa, int nivel, int experiencia,
     HashSet<String> habilidades, HashMap<String, Integer> inventario) {
@@ -41,25 +77,70 @@ public class Personaje {
     // =========================
 
     public void mostrarEstado() {
-        // TODO semana 3:
+        // TODO semana 3: // echo
         // mostrar todos los datos principales del personaje
+
+        System.out.println("datos de : "+ nombre +
+                " vida " + vida  +
+               "v idaMax" + vida +
+                " ataque" + ataque +
+                " defensa" + defensa +
+                " nivel " + nivel +
+                " Experiencia " + experiencia +
+                " habilidades " + habilidades +
+                " inventario " + inventario);
     }
 
     public void descansar() {
-        // TODO semana 3:
+        // TODO semana 3: //echo
         // si la vida ya está al máximo, lanzar excepción
         // si no, recuperar vida
+        int cantidad=10;
+        if (vida >= vidaMax) {
+            throw new IllegalStateException("La vida ya está al máximo");
+        }else{
+            vida=vida + cantidad;
+        }
     }
 
-    public void ganarExperiencia(int cantidad) {
-        // TODO semana 3:
+    public void ganarExperiencia(int cantidad) throws NumeroNegativoException {
+        // TODO semana 3: //echo
         // sumar experiencia
+        if(cantidad<0){
+            throw new NumeroNegativoException("la experiencia no puede ser negativa");
+        }else{
+            experiencia += cantidad;
+
+        }
+
     }
 
-    public void atacar(Enemigo enemigo)  {
-        // TODO semana 3:
+    public void atacar(Enemigo enemigo) throws NumeroNegativoException {
+        // TODO semana 3: //echo
         // si el personaje no puede atacar por estar muerto, lanzar excepción "PersonajeMuertoException"
         // si no, dañar al enemigo
+
+        if(vida<=0){
+            throw new IllegalStateException("el personaje esta muerto");
+        }else{
+
+       enemigo.recibirDanio(ataque);
+        }
+    }
+    public void recibirDanio(int cantidad) throws NumeroNegativoException {
+        // TODO semana 3:
+        // restar vida al enemigo
+        // la vida no debe quedar por debajo de 0
+        if(cantidad<0){
+            throw new NumeroNegativoException("la experiencia no puede ser negativa");
+        }else{
+            vida=vida-cantidad;
+            if(vida<0){
+                vida=0;
+            }
+            System.out.println(nombre + ": " + vida + " de vida");
+        }
+
     }
 
     // =========================
@@ -137,11 +218,27 @@ public class Personaje {
         return inventario.containsKey(objeto);
     }
 
-    public void usarObjeto(String objeto) {
+    public void usarObjeto(String objeto) throws ObjetoNoDisponibleException {
         // TODO semana 3:
         // si no existe el objeto, lanzar excepción ObjetoNoDisponibleException
         // si su cantidad es 0 o menor, lanzar excepción ObjetoNoDisponibleException y eliminarlo
         // si se puede usar, restar 1
         // si queda a 0, eliminarlo del inventario
+
+        if(!inventario.containsKey(objeto)){
+            throw new ObjetoNoDisponibleException("el objeto no existe");
+
+        }else{
+           if(inventario.get(objeto)<=0){
+               inventario.remove(objeto);
+               throw new ObjetoNoDisponibleException("no se puede retirar el objeto");
+           }else{
+               inventario.put(objeto,inventario.get(objeto)-1);
+           }
+           if(inventario.get(objeto)==0){
+               inventario.remove(objeto);
+           }
+
+        }
     }
 }

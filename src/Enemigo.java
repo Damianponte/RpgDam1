@@ -10,6 +10,14 @@ public class Enemigo {
         this.ataque = ataque;
     }
 
+    public int getVida() {
+        return vida;
+    }
+
+    public int getAtaque() {
+        return ataque;
+    }
+
     public void mostrarInfo() {
         System.out.println( nombre + " tiene una vida de " + vida + " y un ataque de " + ataque);
     }
@@ -18,13 +26,18 @@ public class Enemigo {
         return nombre;
     }
 
-    public void recibirDanio(int cantidad) {
+    public void recibirDanio(int cantidad) throws NumeroNegativoException {
         // TODO semana 3:
         // restar vida al enemigo
         // la vida no debe quedar por debajo de 0
-        vida=vida-cantidad;
-        if(vida<0){
-            vida=0;
+        if(cantidad<0){
+            throw new NumeroNegativoException("la experiencia no puede ser negativa");
+        }else{
+            vida=vida-cantidad;
+            if(vida<0){
+                vida=0;
+            }
+            System.out.println(nombre + ": " + vida + " de vida");
         }
 
     }
@@ -38,6 +51,7 @@ public class Enemigo {
              }else{
               return false;
           }
+
 
 
 
