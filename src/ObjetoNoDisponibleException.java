@@ -1,4 +1,10 @@
-package PACKAGE_NAME;
+public class ObjetoNoDisponibleException extends  Exception{
 
-public class ObjetoNoDisponibleException {
+
+    //constructor//
+    public ObjetoNoDisponibleException(String message) {
+        super(message);
+
+
+    }
 }
