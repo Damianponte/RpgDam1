@@ -39,7 +39,31 @@ public class Juego {
         this.sc = new Scanner(System.in);
         this.enemigos = new ArrayList<Enemigo>();
     }
+    public void elejirPersonaje() {
+        int opcion;
+        System.out.println("que personaje quieres elegir?");
+        System.out.println("1.Guerrero");
+        System.out.println("2.Mago");
+        System.out.println("3.arquero");
 
+        opcion= sc.nextInt();
+
+        while (opcion > 1 || opcion < 3) {
+            if (opcion == 1) {
+                System.out.println("has elejido al Guerrero");
+                this.jugador=new Guerrero("jugador",100,15,15);
+            } else if (opcion == 2) {
+                System.out.println("has elejido al mago");
+                this.jugador=new Mago("jugador",90,15,10);
+            } else if (opcion == 3) {
+                System.out.println("has elejido al arquero");
+                this.jugador=new Arquero("jugador",95,15,20);
+            }else{
+                    System.out.println("eleccion invalida");
+                }
+            }
+
+        }
     public void iniciar() {
         int opcion;
 
